@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///C:/Users/Lenovo-TB/Desktop/website/REN_WEB/Solar%20Calculator.htm -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+      
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Solar Calculator</title>
+      <link rel="stylesheet" href="./Solar Calculator_files/styles.css">
+      <link href="./Solar Calculator_files/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+      <script src="./Solar Calculator_files/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+   </head>
+   <body>
+      <div class="maincont" style="display: block;">
+         <div id="formcontainer">
+            <center>
+               <form id="solarForm">
+                  <div class="header">
+                    
+                     <h1>Renevolt Green Energia</h1>
+		    
+                     <p>सोलर अपनाओ बिजली बिल से मुक्ति पाओ</p>
+			<h4>(Solar Rooftop Calculator)</h4>
+                  </div>
+                  <div class="radiotbns">
+                     <input type="radio" id="shadowarea radiobt" name="options" value="shadowarea" placeholder="Total shadow free area">
+                     <label for="shadowarea">Total shadow free area</label>
+                     <input type="radio" id="elecbill" name="options" value="elelbill" onfocus="monthlybillevent()" checked="checked"> 
+                     <label for="elecbill">Monthly electricity bill</label><br>
+                  </div>
+                  <br>
+                  <div id="solarareainput" style="display: none;">
+                     <label for="monthlyBill">Shadow Free Rooftop Area (In Sq feet) </label>
+                     <input type="number" id="solararea" required="" value="250"> <br><br>
+                  </div>
+                  <label for="sunHours">Select State</label>
+                  <select id="state" name="state" required="">
+                     <option value="" disabled="disabled">Select your state</option>
+                     <option value="Andhra Pradesh">Andhra Pradesh</option>
+                     <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                     <option value="Assam">Assam</option>
+                     <option value="Bihar">Bihar</option>
+                     <option value="Chhattisgarh">Chhattisgarh</option>
+                     <option value="Goa">Goa</option>
+                     <option value="Gujarat">Gujarat</option>
+                     <option value="Haryana">Haryana</option>
+                     <option value="Himachal Pradesh">Himachal Pradesh</option>
+                     <option value="Jharkhand">Jharkhand</option>
+                     <option value="Karnataka">Karnataka</option>
+                     <option value="Kerala">Kerala</option>
+                     <option value="Madhya Pradesh">Madhya Pradesh</option>
+                     <option value="Maharashtra">Maharashtra</option>
+                     <option value="Manipur">Manipur</option>
+                     <option value="Meghalaya">Meghalaya</option>
+                     <option value="Mizoram">Mizoram</option>
+                     <option value="Nagaland">Nagaland</option>
+                     <option value="Odisha">Odisha</option>
+                     <option value="Punjab">Punjab</option>
+                     <option value="Rajasthan" selected="selected">Rajasthan</option>
+                     <option value="Sikkim">Sikkim</option>
+                     <option value="Tamil Nadu">Tamil Nadu</option>
+                     <option value="Telangana">Telangana</option>
+                     <option value="Tripura">Tripura</option>
+                     <option value="Uttar Pradesh">Uttar Pradesh</option>
+                     <option value="Uttarakhand">Uttarakhand</option>
+                     <option value="West Bengal">West Bengal</option>
+                     <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                     <option value="Chandigarh">Chandigarh</option>
+                     <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                     <option value="Lakshadweep">Lakshadweep</option>
+                     <option value="Delhi">Delhi</option>
+                     <option value="Puducherry">Puducherry</option>
+                     <option value="Ladakh">Ladakh</option>
+                     <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                  </select>
+                  <br><br>
+                  <label for="systemSize">Select Category</label>
+                  <select id="state" name="state" required="">
+                     <option value="" disabled="disabled">Select Category</option>
+                     <option value="Andhra Pradesh" selected="selected">Residential</option>
+                     <option value="Arunachal Pradesh">Industrial</option>
+                     <option value="Assam">Commercial</option>
+                     <option value="Bihar">Goverment</option>
+                  </select>
+                  <br><br>
+                  <div id="sliderinputs" style="display: flex;">
+                     <label for="monthlyBill">Average Electricity cost </label>
+                     <input type="number" id="avgeleccostnumber" required="" style="width: 20vw;" value="3000"> <br><br>
+                     <div class="radioinp"><input type="range" id="avgeleccost" name="avgeleccost" min="0" max="100000" value="0"></div>
+                  </div>
+                  <br>
+                  <img src="./Solar Calculator_files/calculate-now.webp" alt="" onclick="calculateSavings()" class="submitbtn">
+               </form>
+            </center>
+         </div>
+      </div>
+      <!-- //modal -->
+      <center>
+         <div id="results" style="display: none;">
+         <div class="headermodal">
+            <h4>Solar Calculator</h4>
+            <img src="./Solar Calculator_files/close.webp" alt="" onclick="closemodal()">
+ 
+         </div>
+         <br>
+         <div class="btnprint"><button onclick="printPage()">Print/Download</button></div>
+         <div class="gridcal">
+            <div class="system size">
+               <h2>System Size</h2>
+               <img src="./Solar Calculator_files/solar-grid.webp" alt="">
+               <h3 id="systemSizeText">4.38 kW</h3>
+               <br>
+            </div>
+            <div class="system cost">
+               <h2>System Cost</h2>
+               <img src="./Solar Calculator_files/system-cost.webp" alt="">
+               <h3 id="systemCostText">Rs. 2,84,700</h3>
+               <br>
+            </div>
+         </div>
+         <div class="grid2">
+            <div class="system totalgen">
+               <h2>TOTAL ELECTRICITY GENERATION</h2>
+               <img src="./Solar Calculator_files/total elec.webp" alt="">
+               <table class="data-table">
+                  <thead>
+                     <tr>
+                        <th>Daily</th>
+                        <th>Monthly</th>
+                        <th>Annually</th>
+                        <th>30 years</th>
+                        <th>40 years</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td id="dailyelecgen">21.05 Units</td>
+                        <td id="monthlyelecgen">631.58 Units</td>
+                        <td id="annualelecgen">7,578.95 Units</td>
+                        <td id="yearelecgenmul">2,27,368.42 Units</td>
+                        <td id="fortyyearelecgem">3,03,157.89 Units</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+            <div class="system totalgen">
+               <h2>SAVINGS</h2>
+               <img src="./Solar Calculator_files/savings.webp" alt="">
+               <table class="data-table">
+                  <thead>
+                     <tr>
+                        <th>Monthly</th>
+                        <th>Annually</th>
+                        <th>30 years</th>
+                        <th>40 years</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td id="monthlysaving">3,082.8 ₹</td>
+                        <td id="annualsaving">36,993.6 ₹</td>
+                        <td id="lifetimesaving">11,09,808 ₹</td>
+                        <td id="fortyyearsaving">14,79,744 ₹</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+         </div>
+         <div class="gridcal">
+            <div class="system size">
+               <h2>SHADOW FREE AREA REQUIRED</h2>
+               <img src="./Solar Calculator_files/space req.webp" alt="">
+               <h3 id="spaceReqText">429.46 Sq. ft.</h3>
+               <br>
+            </div>
+            <div class="system cost">
+               <h2>ROI (PAYBACK PERIOD)</h2>
+               <img src="./Solar Calculator_files/roi.webp" alt="">
+               <h3 id="roitext">7 Years</h3>
+               <br>
+            </div>
+         </div>
+         <h6>Disclimer: Prices (Excluding GST) are Tentative and may change depending on the project site.</h6>
+      </div></center>
+      <script src="./Solar Calculator_files/script.js"></script>
+   
+</body></html>
